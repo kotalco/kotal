@@ -2,7 +2,6 @@
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingWebhookConfiguration
 metadata:
-  creationTimestamp: null
   name: mutating-webhook-configuration
 webhooks:
 - admissionReviewVersions:
@@ -211,6 +210,26 @@ webhooks:
     service:
       name: webhook-service
       namespace: system
+      path: /mutate-opstack-kotal-io-v1alpha1-node
+  failurePolicy: Fail
+  name: mutate-opstack-v1alpha1-node.kb.io
+  rules:
+  - apiGroups:
+    - opstack.kotal.io
+    apiVersions:
+    - v1alpha1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - nodes
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: webhook-service
+      namespace: system
       path: /mutate-polkadot-kotal-io-v1alpha1-node
   failurePolicy: Fail
   name: mutate-polkadot-v1alpha1-node.kb.io
@@ -249,7 +268,6 @@ webhooks:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingWebhookConfiguration
 metadata:
-  creationTimestamp: null
   name: validating-webhook-configuration
 webhooks:
 - admissionReviewVersions:
@@ -444,6 +462,26 @@ webhooks:
   rules:
   - apiGroups:
     - near.kotal.io
+    apiVersions:
+    - v1alpha1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - nodes
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: webhook-service
+      namespace: system
+      path: /validate-opstack-kotal-io-v1alpha1-node
+  failurePolicy: Fail
+  name: validate-opstack-v1alpha1-node.kb.io
+  rules:
+  - apiGroups:
+    - opstack.kotal.io
     apiVersions:
     - v1alpha1
     operations:
